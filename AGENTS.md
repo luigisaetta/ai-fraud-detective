@@ -50,6 +50,7 @@ tests/scenario/          tests of the sample case and reference solver
 docs/  labs/  bundles/   design notes, lab guides, sample bundles
 prompts/                 the prompt of each lab (labN.md)
 solutions/               reference solutions, for humans only: do not read (see below)
+ui/                      optional local web UI over the Lab 3 and Lab 4 CLIs (provided)
 ```
 
 ## Rules
@@ -60,7 +61,7 @@ solutions/               reference solutions, for humans only: do not read (see 
 - The provided modules: `fraud_detective/config.py`, `fraud_detective/oci_clients.py`,
   `fraud_detective/llm.py`, `fraud_detective/sandbox.py`, `fraud_detective/ingest.py`,
   `fraud_detective/make_bundle.py`, `fraud_detective/sample_case/`, `fraud_detective/cleanup.py`,
-  `fraud_detective/preflight/`, and any other file
+  `fraud_detective/preflight/`, the local UI in `ui/`, and any other file
   marked "(provided)" above.
 - Existing tests, in `tests/unit/`, `tests/scenario/` and `tests/labN/`. Make them pass by fixing
   your code, never by editing, skipping or deleting a test.

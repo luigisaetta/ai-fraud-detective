@@ -40,6 +40,7 @@ solutions/labN/                    reference solutions for participants
 docs/                              lab overview, setup and easy path; instructor pages (scenario, answer key)
 bundles/                           generated bundles and their .sha256 files
 out/                               generated reports (Markdown, JSON) and tool-call traces
+ui/                                optional local web UI over the Lab 3 and Lab 4 CLIs (Next.js)
 ```
 
 The `(provided)` modules supply the infrastructure used by the labs.

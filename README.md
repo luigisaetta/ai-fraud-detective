@@ -306,6 +306,13 @@ to close the sandbox it creates.
 
 For a map of the project files, see [Repository layout](layout.md).
 
+### Optional: a local UI
+
+If you prefer a web page to the terminal, the repository includes a local
+UI in `ui/`. It runs the same commands as Lab 3 and Lab 4 and shows the
+report, the trace and the decision support. It needs Node.js; the labs do
+not. See [the UI guide](ui/README.md).
+
 ## How AI is used
 
 The model does much more than write the report: it plans and runs the whole

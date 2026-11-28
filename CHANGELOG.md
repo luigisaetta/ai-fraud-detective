@@ -26,6 +26,13 @@ LiveLab refer to the old one.
 
 ## [Unreleased]
 
+### Added
+
+- An optional local UI in `ui/`, built with Next.js: it runs the Lab 3
+  investigation and the Lab 4 decision support, and shows the report, the
+  trace and the answers of the Decisions API. It needs Node.js 20.9 or
+  later; the labs do not. See [the UI guide](ui/README.md).
+
 ## [1.0.0] - 2026-11-27
 
 First release of the workshop.
