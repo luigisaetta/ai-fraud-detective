@@ -26,6 +26,8 @@ LiveLab refer to the old one.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - An optional local UI in `ui/`, built with Next.js: it runs the Lab 3
@@ -86,5 +88,6 @@ First release of the workshop.
   compartment, and the instructor pages: scenario design, expected findings,
   data preview and tested models.
 
-[Unreleased]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/luigisaetta/ai-fraud-detective/releases/tag/v1.0.0
