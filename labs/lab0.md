@@ -54,7 +54,8 @@ run and tells you what to fix.
 - An OCI tenancy and a compartment where you can create Generative AI projects
   and sandboxes (ask your tenancy administrator for the policies).
 - The OCI SDK configured on your machine (`~/.oci/config`, API key or
-  session token) and the OCI CLI, to create the project.
+  session token) and the OCI CLI 3.96.3 or later, to create the project.
+  `requirements.txt` installs this version in the workshop environment.
 - An OCI Generative AI API key (or an OpenAI API key, to use OpenAI).
 - Python 3.11 or later (we use conda in the examples).
 - Codex, for the next labs.
@@ -72,6 +73,16 @@ pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 ### 2. Create the Generative AI project
+
+Run the commands in the terminal where the workshop environment is active,
+so that `oci` is the CLI installed from `requirements.txt`. Check it:
+
+```bash
+oci --version
+```
+
+It must print 3.96.3 or later. An older CLI, such as one installed with
+Homebrew, does not know the `--sandbox-config` option.
 
 The project settings are in `config/`:
 
@@ -190,6 +201,7 @@ check that Codex followed it.
 | Symptom | What to do |
 |---------|------------|
 | `Local environment` fails | The wrong Python is active: `conda activate ai-fraud-detective`, then `pip install -r requirements.txt`. |
+| `No such option: --sandbox-config` when you create the project | The OCI CLI is too old. Activate the workshop environment and check that `oci --version` prints 3.96.3 or later; `which oci` shows which CLI runs. |
 | `Configuration` fails | A key in `.env` or `config/settings.toml` is missing: the message names it. |
 | `Project` fails with 404 | Check `project_id` and `region` in `config/settings.toml`. |
 | `Network isolation` fails | The project was not created with `DENY_ALL`; create a new project (step 2). |

@@ -1,6 +1,6 @@
 """
 Author: L. Saetta
-Date Last Modified: 2026-11-20
+Date Last Modified: 2026-11-30
 License: MIT
 Description: Command line entry point of the preflight check. Verifies, in
     about a minute, that everything the lab needs is in place: local
@@ -122,9 +122,9 @@ def main(argv: list[str] | None = None) -> int:
         raise import_error  # the packages look fine, yet the import failed
 
     # Phase 2: everything else; the required packages are now known to work.
-    from fraud_detective.config import (
-        Settings,
-    )  # pylint: disable=import-outside-toplevel
+    # The import is deferred so that phase 1 can report missing packages.
+    # pylint: disable-next=import-outside-toplevel
+    from fraud_detective.config import Settings
 
     context = PreflightContext(settings=Settings.load(), keep_sandbox=args.keep)
     results = PreflightRunner(later_checks, reporter).run(context)

@@ -33,6 +33,20 @@ LiveLab refer to the old one.
   trace and the answers of the Decisions API. It needs Node.js 20.9 or
   later; the labs do not. See [the UI guide](ui/README.md).
 
+### Fixed
+
+- `black --check fraud_detective tests` now checks the lab modules. Black
+  skipped them because `.gitignore` lists them; `pyproject.toml` now sets
+  `exclude`, so black no longer reads `.gitignore`. The command in the labs
+  and the prompts is unchanged.
+- Lab 0, the venv guide and the README state the OCI CLI version needed,
+  3.96.3 or later, and Lab 0 has a troubleshooting row for
+  `No such option: --sandbox-config`, the error of an older CLI.
+- pylint no longer reports `import-outside-toplevel` in the provided
+  preflight, so a clean run has no messages, as Lab 1 says.
+- The banner in the Lab 3 prompt shows the tested model,
+  `openai.gpt-6.1-sol`, instead of `openai.gpt-5.2`.
+
 ## [1.0.0] - 2026-11-27
 
 First release of the workshop.

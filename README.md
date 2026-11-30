@@ -97,7 +97,8 @@ Have these ready:
 - Access to an OCI tenancy and a compartment where you can create Generative AI
   projects and sandboxes. Ask your tenancy administrator for the required
   permissions: [OCI policies for the workshop](docs/oci-policies.md) lists them.
-- The OCI CLI installed and OCI credentials configured in `~/.oci/config`.
+- OCI credentials configured in `~/.oci/config`, and the OCI CLI 3.96.3 or
+  later; `requirements.txt` installs it in the workshop environment.
 - An OCI Generative AI API key, or an OpenAI API key if you use OpenAI for the model.
   The optional Lab 4 needs an OpenAI API key in any case.
 

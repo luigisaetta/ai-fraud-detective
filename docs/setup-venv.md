@@ -17,7 +17,8 @@ Have these ready:
 - Git and Codex.
 - Access to an OCI compartment where you can create Generative AI projects
   and sandboxes.
-- The OCI CLI installed and credentials configured in `~/.oci/config`.
+- OCI credentials configured in `~/.oci/config`. The OCI CLI 3.96.3 is
+  installed in the virtual environment from `requirements.txt`.
 - An OCI Generative AI API key, or an OpenAI API key for the model.
 
 You need OCI for the sandboxes even if the model provider is OpenAI.
@@ -102,12 +103,17 @@ Wait for the installation to finish successfully. Using `python -m pip`
 ensures that packages are installed for the same interpreter you will use
 to run the agent.
 
-The OCI CLI is a separate prerequisite. Confirm that it is still available
-in this terminal:
+`requirements.txt` also installs the OCI CLI. Check that this terminal uses
+it:
 
 ```bash
 oci --version
 ```
+
+It must print 3.96.3 or later. If it prints an older version, another CLI
+comes first in your `PATH` (`which oci` shows it): with it, creating the
+project fails with `No such option: --sandbox-config`. Activate the virtual
+environment again, or remove the old CLI.
 
 ## 6. Create the OCI Generative AI project
 

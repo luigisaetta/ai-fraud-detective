@@ -227,7 +227,7 @@ Target layout (non-terminal stream, so no colors):
 │  Oracle LiveLabs · Forensic review                           │
 │                                                              │
 │  Bundle  halden-ap-q3-2026.zip                               │
-│  Model   openai.gpt-5.2 · max 15 steps                       │
+│  Model   openai.gpt-6.1-sol · max 15 steps                   │
 ╰──────────────────────────────────────────────────────────────╯
 
 ▸ 1. Integrity

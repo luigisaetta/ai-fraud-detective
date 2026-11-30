@@ -11,6 +11,10 @@ dependencies = [
 
 [tool.black]
 line-length = 88
+# Setting exclude stops black from reading .gitignore, which lists the lab
+# modules: without it, `black --check fraud_detective tests` skips the code
+# that participants write.
+exclude = '/(\.git|\.venv|\.pytest_cache|__pycache__|out|bundles|ui|node_modules)/'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
