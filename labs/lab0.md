@@ -58,7 +58,9 @@ run and tells you what to fix.
   `requirements.txt` installs this version in the workshop environment.
 - An OCI Generative AI API key (or an OpenAI API key, to use OpenAI).
 - Python 3.11 or later (we use conda in the examples).
-- Codex, for the next labs.
+- Codex, for the next labs. The prompts were tested with the Codex extension
+  for VS Code and `gpt-6.1-sol` with medium reasoning: see
+  [Work through Labs 1–3](../README.md#work-through-labs-13).
 
 ## Steps
 

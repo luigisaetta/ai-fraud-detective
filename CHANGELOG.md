@@ -33,6 +33,14 @@ LiveLab refer to the old one.
   trace and the answers of the Decisions API. It needs Node.js 20.9 or
   later; the labs do not. See [the UI guide](ui/README.md).
 
+### Changed
+
+- The README, Lab 0 and Tested LLMs state the Codex setup the prompts were
+  tested with: the Codex extension for VS Code 26.1120.50957, model
+  `gpt-6.1-sol` with medium reasoning.
+  The README adds that a lighter model may need more time, and what to do if
+  the code still fails the tests.
+
 ### Fixed
 
 - `black --check fraud_detective tests` now checks the lab modules. Black

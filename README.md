@@ -250,6 +250,15 @@ You will create the lab modules in `fraud_detective/` as you complete Labs 1–3
 Reference implementations are available in `solutions/` for comparison or to
 catch up.
 
+**Tested Codex setup.** The prompts were tested with the Codex extension for
+VS Code (`openai.chatgpt`) 26.1120.50957, with Codex 0.171.0-alpha.13.2,
+model `gpt-6.1-sol` with medium reasoning. A later Codex version, or the
+Codex CLI, should work as well. With a lighter model Codex may need more
+time, and more rounds of fixes, to make the tests pass. The acceptance tests
+are the check whatever the model: if the code still fails them, give Codex
+the test output and ask it to fix the code, or use the reference solution as
+in the lab's *Stuck?* section.
+
 For example, after Lab 1, run its acceptance tests together with the tests of
 the provided infrastructure. These tests use fakes and make no OCI or model calls:
 
