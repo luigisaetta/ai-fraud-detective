@@ -154,6 +154,8 @@ A task is done only when:
 1. The tests of the current lab and `tests/unit` pass.
 2. black and pylint report no problems in the files you changed.
 3. No file in "Files you must not change" was modified (`git status`).
+   The lab modules are in `.gitignore` on purpose, so `git status` does not
+   list them: show them with `git status --ignored fraud_detective`.
 4. You told the user what you built, which commands you ran and their result,
    and anything left open. Do not commit unless the user asks.
 

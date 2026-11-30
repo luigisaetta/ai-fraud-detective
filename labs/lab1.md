@@ -90,6 +90,10 @@ python -m pylint fraud_detective
 
 All tests pass, black reports nothing, pylint reports no problems.
 
+`git status` does not show `tools.py`: the lab modules are ignored on
+purpose. To keep your work in Git, see
+[Save your work](../docs/save-your-work.md).
+
 ### 4. Try the tools by hand (optional)
 
 ```python

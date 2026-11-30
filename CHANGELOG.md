@@ -32,6 +32,9 @@ LiveLab refer to the old one.
   investigation and the Lab 4 decision support, and shows the report, the
   trace and the answers of the Decisions API. It needs Node.js 20.9 or
   later; the labs do not. See [the UI guide](ui/README.md).
+- [Save your work](docs/save-your-work.md): why the lab modules are not
+  versioned, and how to commit them on a branch of your own. Lab 1 links
+  it, and `AGENTS.md` tells Codex how to list them.
 
 ### Changed
 
