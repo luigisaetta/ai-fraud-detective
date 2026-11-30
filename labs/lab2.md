@@ -30,10 +30,12 @@ call N:  previous_response_id + tool outputs                -> answer
 ## Why it matters
 
 - **Server-side conversation.** The client does not resend the history: it
-  points to the previous response with `previous_response_id`. Requests stay
-  small, and the conversation can be continued later from its id (Lab 3 does
-  it to ask for the report). The short-term memory of the project condenses
-  long conversations.
+  passes `previous_response_id`, the id of the response it has just
+  received. Requests stay small, and the conversation can be continued later
+  from its id (Lab 3 does it to ask for the report). Small requests do not
+  mean fewer tokens: the model still reads the whole conversation at each
+  step, and those input tokens are billed. The short-term memory of the
+  project condenses long conversations.
 - **Several tools per step.** The model can ask for several tools in one
   response (for example, read three files at once). Each output goes back
   with the `call_id` of its call.

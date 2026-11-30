@@ -44,8 +44,10 @@ python -m fraud_detective.cli bundles/halden-ap-q3-2026.zip
   and evidence, plus the anomalies cleared, a timeline and next steps. A
   program can use it, and a Markdown version is rendered for people.
 - **Evidence you can check.** For each citation such as
-  `ap/invoices.csv:2317`, the CLI reads that line in the sandbox and marks it
-  ✔ or ✘. A ✘ means the model cited a line that does not exist.
+  `ap/invoices.csv:2317`, the CLI reads the first cited line in the sandbox
+  and marks it ✔ or ✘. A ✘ means the model cited a line that does not
+  exist. A ✔ only means that the line exists, not that it supports the
+  finding: open the line and check it, as an investigator would.
 - **A human decides.** Every report carries a fixed note: the findings come
   from an AI agent and the investigators verify them before drawing
   conclusions.

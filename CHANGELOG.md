@@ -43,6 +43,10 @@ LiveLab refer to the old one.
   `gpt-6.1-sol` with medium reasoning.
   The README adds that a lighter model may need more time, and what to do if
   the code still fails the tests.
+- Lab 2 says that `previous_response_id` is the id of the response just
+  received, and that a smaller request does not mean fewer input tokens.
+- Lab 3 says that a ✔ on the evidence only means that the first cited line
+  exists, not that it supports the finding.
 
 ### Fixed
 
