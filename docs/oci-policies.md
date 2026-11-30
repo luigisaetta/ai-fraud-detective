@@ -20,16 +20,17 @@ the key in `.env` and the policies depend on the choice:
 The provider is `[model] provider` in `config/settings.toml`. With OpenAI,
 the model calls go to OpenAI and need no OCI policy. The OCI path is
 available only where the chosen model is offered to the tenancy by OCI
-Generative AI. Lab 4 calls the OpenAI Decisions API with the OpenAI key in
-both cases.
+Generative AI. Lab 4 calls the Decisions API, on OpenAI or on OCI, as set
+in `[decisions] provider`: with OCI it uses the same OCI Generative AI API
+key, without the project.
 
 ## Who needs access to what
 
 | Identity | What it does | Used by |
 |----------|--------------|---------|
 | The **participant's OCI user**, through `~/.oci/config` (signing key or session token) | Creates the Generative AI project; creates, uses, stops and deletes sandboxes; writes and reads files in them | the OCI CLI (`generative-ai-project create`), the preflight, the agent, `fraud_detective.cleanup` |
-| The **OpenAI API key** (`OPENAI_API_KEY`), usual setup | Calls the model on OpenAI | the agent of Labs 2–3, the preflight model check, Lab 4 |
-| The **OCI Generative AI API key** (`OCI_GENAI_API_KEY`), only when the model runs on OCI | Calls the model with the Responses API, inside the project (conversations, `previous_response_id`) | the agent of Labs 2–3, the preflight model check |
+| The **OpenAI API key** (`OPENAI_API_KEY`), usual setup | Calls the model on OpenAI | the agent of Labs 2–3, the preflight model check, Lab 4 on OpenAI |
+| The **OCI Generative AI API key** (`OCI_GENAI_API_KEY`), only when the model or Lab 4 runs on OCI | Calls the model with the Responses API, inside the project (conversations, `previous_response_id`); for Lab 4, the Decisions API, outside the project | the agent of Labs 2–3, the preflight model check, Lab 4 on OCI |
 
 The OpenAI API key is managed in the OpenAI platform and needs no OCI
 policy. An OCI Generative AI API key is not an OCI IAM user and does not
@@ -211,7 +212,8 @@ Policies are not the only prerequisite:
   key with access to the model in `config/settings.toml` and, for Lab 4, to
   the Decisions API. With the model on OCI, each participant needs an OCI
   Generative AI API key, and both the model and the compaction model of
-  short-term memory, `openai.gpt-oss-120b`, must be available in the region.
+  short-term memory, `openai.gpt-oss-120b`, must be available in the region;
+  for Lab 4 on OCI, `openai.gpt-6-luna` too.
 - **Network policy.** A project's network policy cannot be changed after
   creation, and sandboxes cannot be disabled once enabled
   ([Creating a project][create-project]). A wrong project must be recreated.

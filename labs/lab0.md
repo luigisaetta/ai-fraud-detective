@@ -56,7 +56,9 @@ run and tells you what to fix.
 - The OCI SDK configured on your machine (`~/.oci/config`, API key or
   session token) and the OCI CLI 3.96.3 or later, to create the project.
   `requirements.txt` installs this version in the workshop environment.
-- An OCI Generative AI API key (or an OpenAI API key, to use OpenAI).
+- An OCI Generative AI API key (or an OpenAI API key, to use OpenAI). The
+  optional Lab 4 works with either: with OCI, set `[decisions]` as in
+  [Lab 4](lab4.md#before-you-start).
 - Python 3.11 or later (we use conda in the examples).
 - Codex, for the next labs. The prompts were tested with the Codex extension
   for VS Code and `gpt-6.1-sol` with medium reasoning: see
@@ -129,6 +131,8 @@ Configuration: edit `config/settings.toml`:
 - `[oci]`: `region`, `project_id` (the OCID from step 2), the OCI SDK
   `profile` and `auth`.
 - `[sandbox]`: leave the defaults.
+- `[decisions]`, for the optional Lab 4: the default uses `OPENAI_API_KEY`.
+  With OCI only, set `provider = "oci"` and `model_id = "openai.gpt-6-luna"`.
 
 ### 4. Run the quick preflight
 
@@ -136,7 +140,8 @@ Configuration: edit `config/settings.toml`:
 python -m fraud_detective.preflight --quick
 ```
 
-It checks your environment, the configuration, the OCI credentials, the
+It checks your environment, the configuration (with a warning if Lab 4
+has no key), the OCI credentials, the
 project (conversations, short-term memory, sandboxes, network) and your
 permissions. Then it calls the model twice: the model calls a tool, and the
 second call continues the same conversation on the server, sending only the

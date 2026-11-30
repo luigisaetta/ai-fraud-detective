@@ -45,6 +45,7 @@ def build_checks(quick: bool) -> list[Check]:
     from fraud_detective.preflight.checks import (
         CleanupCheck,
         ConfigurationCheck,
+        DecisionsSettingsCheck,
         FileTransferCheck,
         ModelCheck,
         NetworkIsolationCheck,
@@ -57,6 +58,7 @@ def build_checks(quick: bool) -> list[Check]:
 
     checks: list[Check] = [
         ConfigurationCheck(),
+        DecisionsSettingsCheck(),
         OciCredentialsCheck(),
         ProjectCheck(),
         PermissionsCheck(),

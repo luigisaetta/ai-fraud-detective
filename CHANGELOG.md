@@ -26,6 +26,20 @@ LiveLab refer to the old one.
 
 ## [Unreleased]
 
+### Added
+
+- The preflight has a *Lab 4 settings* step: it checks `[decisions]` and
+  its API key without calling the model, and only warns, because Labs 1–3
+  do not need it. The hint names the setup on OCI.
+
+### Changed
+
+- Lab 4 runs on OCI Generative AI too, with `[decisions] provider = "oci"`,
+  `model_id = "openai.gpt-6-luna"` and `OCI_GENAI_API_KEY`: the code
+  supported it, but Lab 4, Lab 0, the README, the OCI policies, the easy
+  path and `.env.example` said that an OpenAI key was needed in any case.
+  Tested LLMs records a run on each provider, with the same answers.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

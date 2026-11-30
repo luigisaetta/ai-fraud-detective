@@ -89,8 +89,9 @@ trace of the tool calls, with the code the model ran, is in
 `out/halden-ap-q3-2026-trace.md`.
 The [expected findings](sample-bundle.md) list what a good report finds.
 
-Optionally, with an OpenAI API key in `.env`, ask the Decisions API
-(Lab 4) about the report:
+Optionally, ask the Decisions API (Lab 4) about the report. It needs the
+`[decisions]` settings and their key, on OpenAI or on OCI, as in
+[Lab 4](../labs/lab4.md#before-you-start):
 
 ```bash
 python -m fraud_detective.decisions out/halden-ap-q3-2026-report.json

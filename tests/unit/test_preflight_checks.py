@@ -1,12 +1,12 @@
 """
 Author: L. Saetta
-Date Last Modified: 2026-11-25
+Date Last Modified: 2026-11-30
 License: MIT
 Description: Unit tests of the project and model checks of the preflight:
     server-side conversation settings of the project, and a model call that
     continues on the server with previous_response_id; the hints for calls
-    refused by the service, for example for missing IAM policies. No OCI or
-    model call is made.
+    refused by the service, for example for missing IAM policies; the warning
+    for incomplete Lab 4 settings. No OCI or model call is made.
 """
 
 # pylint: disable=missing-function-docstring
@@ -212,3 +212,42 @@ def test_cleanup_refused_by_the_service_names_the_leftover_sandbox(monkeypatch):
     assert result.status is Status.FAIL and not result.blocking
     assert "ocid1.sandbox.test was not deleted" in result.detail
     assert "fraud_detective.cleanup --delete" in result.hint
+
+
+def _decisions_context(monkeypatch, provider, **keys):
+    """A context with [decisions] on ``provider`` and the given API keys."""
+    context = _context(monkeypatch)
+    context.settings = dataclasses.replace(
+        context.settings,
+        decisions_provider=provider,
+        decisions_model_id="openai.gpt-6-luna",
+        oci_region="eu-frankfurt-1",
+        oci_genai_api_key=keys.get("oci", ""),
+        openai_api_key=keys.get("openai", ""),
+        load_problems=(),
+    )
+    return context
+
+
+def test_decisions_settings_pass_with_the_key_of_their_provider(monkeypatch):
+    context = _decisions_context(monkeypatch, ModelProvider.OCI, oci="test-key")
+    result = checks.DecisionsSettingsCheck().run(context)
+    assert result.status is Status.PASS
+    assert "provider=oci, model=openai.gpt-6-luna" in result.detail
+
+
+def test_missing_openai_key_for_lab4_is_a_warning_naming_oci(monkeypatch):
+    context = _decisions_context(monkeypatch, ModelProvider.OPENAI, oci="test-key")
+    result = checks.DecisionsSettingsCheck().run(context)
+    assert result.status is Status.WARN
+    assert "OPENAI_API_KEY (.env) is not set" in result.detail
+    assert checks.OCI_DECISIONS_SETTINGS in result.hint
+    assert "optional Lab 4" in result.hint
+
+
+def test_missing_oci_key_for_lab4_is_a_warning_naming_openai(monkeypatch):
+    context = _decisions_context(monkeypatch, ModelProvider.OCI, openai="test-key")
+    result = checks.DecisionsSettingsCheck().run(context)
+    assert result.status is Status.WARN
+    assert "OCI_GENAI_API_KEY (.env) is not set" in result.detail
+    assert "OPENAI_API_KEY" in result.hint

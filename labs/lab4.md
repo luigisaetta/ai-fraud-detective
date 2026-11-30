@@ -2,7 +2,8 @@
 
 **Time:** normally 5–7 minutes of hands-on work, plus reading and review.
 **You build:** `fraud_detective/decisions.py`, with Codex.
-**Runs on:** the OpenAI Decisions API (model `gpt-6-luna`); no sandbox.
+**Runs on:** the OpenAI Decisions API, model `gpt-6-luna`, on OpenAI or on
+OCI Generative AI; no sandbox.
 
 > **Working directory:** Run all terminal commands in this guide from the
 > project root (`ai-fraud-detective/`), the directory containing `README.md`,
@@ -53,16 +54,32 @@ You need:
 
 - a report from Lab 3: `out/halden-ap-q3-2026-report.json`. If you skipped
   the labs, follow [the easy path](../docs/easy-path.md) to produce one;
-- an **OpenAI API key** in `.env`, `OPENAI_API_KEY=...`, even if you ran
-  Labs 1–3 on OCI;
-- the `[decisions]` section of `config/settings.toml`, which works as it
-  is:
+- the `[decisions]` section of `config/settings.toml` and its API key in
+  `.env`. It is separate from `[model]`, so you can run Labs 1–3 on one
+  provider and Lab 4 on the other.
+
+**On OpenAI**, the usual setup: keep the section as it is and set
+`OPENAI_API_KEY` in `.env`.
 
 ```toml
 [decisions]
 provider = "openai"
 model_id = "gpt-6-luna"
 ```
+
+**On OCI Generative AI**, if you ran Labs 1–3 on OCI and have no OpenAI key:
+use the `OCI_GENAI_API_KEY` you already have, and the region in `[oci]`.
+The model must be available there; the workshop was tested in
+`eu-frankfurt-1`.
+
+```toml
+[decisions]
+provider = "oci"
+model_id = "openai.gpt-6-luna"
+```
+
+The preflight checks these settings in its *Lab 4 settings* step. It only
+warns when a key is missing, because Labs 1–3 do not need it.
 
 ## Steps
 

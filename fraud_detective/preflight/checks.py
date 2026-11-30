@@ -1,23 +1,25 @@
 """
 Author: L. Saetta
-Date Last Modified: 2026-11-25
+Date Last Modified: 2026-11-30
 License: MIT
 Description: The preflight checks, in the order they run. Each check verifies
     one thing and, when it fails, says how to fix it:
 
      1. LocalEnvironmentCheck   Python and the required packages (environment.py)
      2. ConfigurationCheck      config/settings.toml and the secrets in .env
-     3. OciCredentialsCheck     the OCI SDK profile can be loaded
-     4. ProjectCheck            project ACTIVE, conversations and short-term
+     3. DecisionsSettingsCheck  the [decisions] settings of the optional Lab 4;
+                                a warning only, no call is made
+     4. OciCredentialsCheck     the OCI SDK profile can be loaded
+     5. ProjectCheck            project ACTIVE, conversations and short-term
                                 memory on, sandboxes enabled, DENY_ALL network
-     5. PermissionsCheck        sandboxes can be listed; leftovers reported
-     6. ModelCheck              the model calls a tool and the conversation
+     6. PermissionsCheck        sandboxes can be listed; leftovers reported
+     7. ModelCheck              the model calls a tool and the conversation
                                 continues on the server (store=True)
-     7. SandboxStartCheck       a real sandbox reaches RUNNING
-     8. RuntimeToolsCheck       the tools the agent needs are in the runtime
-     9. FileTransferCheck       a file round-trips intact
-    10. NetworkIsolationCheck   outbound traffic is blocked
-    11. CleanupCheck            the test sandbox is deleted (always runs)
+     8. SandboxStartCheck       a real sandbox reaches RUNNING
+     9. RuntimeToolsCheck       the tools the agent needs are in the runtime
+    10. FileTransferCheck       a file round-trips intact
+    11. NetworkIsolationCheck   outbound traffic is blocked
+    12. CleanupCheck            the test sandbox is deleted (always runs)
 """
 
 import hashlib
@@ -86,6 +88,45 @@ class ConfigurationCheck(Check):
                 "(start from .env.example).",
             )
         return CheckResult.passed(context.settings.describe())
+
+
+#: How to configure the Decisions API on OCI, named in the Lab 4 hints.
+OCI_DECISIONS_SETTINGS = (
+    '[decisions] provider = "oci" and model_id = "openai.gpt-6-luna" '
+    "in config/settings.toml"
+)
+
+
+class DecisionsSettingsCheck(Check):
+    """The settings of the optional Lab 4 are complete.
+
+    Labs 1-3 do not need them, so a problem is a warning, not a failure. The
+    check is local: it calls neither OpenAI nor OCI.
+    """
+
+    name = "Lab 4 settings"
+    description = "reading [decisions] for the optional Lab 4"
+
+    def run(self, context: PreflightContext) -> CheckResult:
+        settings = context.settings
+        problems = settings.validate_decisions()
+        if not problems:
+            return CheckResult.passed(
+                f"Decisions API: provider={settings.decisions_provider.value}, "
+                f"model={settings.decisions_model_id}"
+            )
+        if settings.decisions_provider is ModelProvider.OCI:
+            hint = (
+                "Only the optional Lab 4 needs this. Set OCI_GENAI_API_KEY in .env, "
+                'or use [decisions] provider = "openai" with OPENAI_API_KEY.'
+            )
+        else:
+            hint = (
+                "Only the optional Lab 4 needs this. Set OPENAI_API_KEY in .env, "
+                f"or use the Decisions API on OCI: {OCI_DECISIONS_SETTINGS}, "
+                "with OCI_GENAI_API_KEY."
+            )
+        return CheckResult.warning("; ".join(problems), hint)
 
 
 class OciCredentialsCheck(Check):

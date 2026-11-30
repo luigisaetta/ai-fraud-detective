@@ -47,7 +47,8 @@ will learn in each lab.
 
 The optional Lab 4 adds a second use of AI: the OpenAI Decisions API reads
 the finished report and answers bounded questions, such as fraud or honest
-error, with probabilities, in about a second. It needs an OpenAI API key.
+error, with probabilities, in about a second. It runs on OpenAI or on OCI
+Generative AI, with the same key as the rest of the workshop.
 
 ## The case
 
@@ -100,7 +101,7 @@ Have these ready:
 - OCI credentials configured in `~/.oci/config`, and the OCI CLI 3.96.3 or
   later; `requirements.txt` installs it in the workshop environment.
 - An OCI Generative AI API key, or an OpenAI API key if you use OpenAI for the model.
-  The optional Lab 4 needs an OpenAI API key in any case.
+  The optional Lab 4 works with either key: see [Lab 4](labs/lab4.md#before-you-start).
 
 **You need OCI for the sandboxes even when the model provider is OpenAI.**
 See [Lab 0](labs/lab0.md) for the project settings, concepts and troubleshooting.
