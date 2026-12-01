@@ -33,7 +33,7 @@ environment, as for the labs:
 conda activate ai-fraud-detective
 ```
 
-With venv, run `source .venv/bin/activate` instead. Then go to `ui/`:
+With uv or venv, run `source .venv/bin/activate` instead. Then go to `ui/`:
 
 ```bash
 cd ui

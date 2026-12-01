@@ -59,7 +59,9 @@ run and tells you what to fix.
 - An OCI Generative AI API key (or an OpenAI API key, to use OpenAI). The
   optional Lab 4 works with either: with OCI, set `[decisions]` as in
   [Lab 4](lab4.md#before-you-start).
-- Python 3.11 or later (we use conda in the examples).
+- Python 3.11 or later (we use conda in the examples; to use uv or venv
+  instead, see the [uv guide](../docs/setup-uv.md) or the
+  [venv guide](../docs/setup-venv.md)).
 - Codex, for the next labs. The prompts were tested with the Codex extension
   for VS Code and `gpt-6.1-sol` with medium reasoning: see
   [Work through Labs 1–3](../README.md#work-through-labs-13).

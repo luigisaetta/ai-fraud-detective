@@ -31,6 +31,9 @@ LiveLab refer to the old one.
 - The preflight has a *Lab 4 settings* step: it checks `[decisions]` and
   its API key without calling the model, and only warns, because Labs 1–3
   do not need it. The hint names the setup on OCI.
+- [A setup guide with uv](docs/setup-uv.md), for those who have never used
+  it: it installs uv and Python 3.12, creates `.venv` with `pip` and
+  installs the requirements. The README, Lab 0 and the UI guide link it.
 
 ### Changed
 

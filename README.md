@@ -92,9 +92,10 @@ bank accounts.
 
 Have these ready:
 
-- Git, Codex, and either Conda or an installed Python interpreter for `venv`.
-  The commands below use Conda to create a Python 3.12 environment; the
-  [venv setup guide](docs/setup-venv.md) provides the alternative walkthrough.
+- Git, Codex, and one of Conda, [uv](https://docs.astral.sh/uv/) or an
+  installed Python interpreter for `venv`. The commands below use Conda to
+  create a Python 3.12 environment; the [uv setup guide](docs/setup-uv.md)
+  and the [venv setup guide](docs/setup-venv.md) provide the alternatives.
 - Access to an OCI tenancy and a compartment where you can create Generative AI
   projects and sandboxes. Ask your tenancy administrator for the required
   permissions: [OCI policies for the workshop](docs/oci-policies.md) lists them.
@@ -112,8 +113,10 @@ Run the commands below **one at a time**. Complete each step before moving on.
 If you already have this repository on your machine, start by opening its root
 directory and skip the clone command.
 
-**Prefer Python venv?** Follow the [step-by-step venv setup guide](docs/setup-venv.md)
-instead of this Conda walkthrough. It covers the environment, dependencies,
+**Prefer uv or Python venv?** Follow the
+[step-by-step uv setup guide](docs/setup-uv.md), written for those who have
+never used uv, or the [step-by-step venv setup guide](docs/setup-venv.md)
+instead of this Conda walkthrough. Each covers the environment, dependencies,
 OCI configuration and preflight checks, then brings you back to the labs.
 
 ### 1. Get the workshop files
