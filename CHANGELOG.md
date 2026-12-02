@@ -26,6 +26,8 @@ LiveLab refer to the old one.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
 ### Added
 
 - The preflight has a *Lab 4 settings* step: it checks `[decisions]` and
@@ -137,6 +139,7 @@ First release of the workshop.
   compartment, and the instructor pages: scenario design, expected findings,
   data preview and tested models.
 
-[Unreleased]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/luigisaetta/ai-fraud-detective/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/luigisaetta/ai-fraud-detective/releases/tag/v1.0.0
