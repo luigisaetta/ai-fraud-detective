@@ -12,8 +12,9 @@ and run the commands inside your Linux environment.
 
 Have these ready:
 
-- Python 3.12 installed and available as `python3.12`. The project requires
-  Python 3.11 or later; this guide uses 3.12 to match the main walkthrough.
+- Python 3.11 or later installed. The labs were tested with 3.12, and the
+  installation and the unit tests also with 3.14. If you have no suitable Python,
+  the [uv setup guide](setup-uv.md) installs one for you.
 - Git and Codex.
 - Access to an OCI compartment where you can create Generative AI projects
   and sandboxes.
@@ -42,24 +43,28 @@ cd ai-fraud-detective
 
 ## 2. Check the Python interpreter
 
-Start in a terminal with no other virtual environment active. Confirm that
-the Python interpreter you want to use is installed:
+Start in a terminal with no other virtual environment active. Check the
+version of your Python:
 
 ```bash
-python3.12 --version
+python3 --version
 ```
 
-You should see `Python 3.12.x`. If your supported interpreter has another
-command name, use that name in this check and in the environment creation
-command below. `venv` uses an existing Python installation; it does not
-install a Python version for you.
+Any version from `Python 3.11` up works, for example `Python 3.12.x` or
+`Python 3.14.x`. If it prints an older version, check whether a newer one is
+installed under its own name, for example `python3.12 --version`, and use
+that name instead of `python3` in the next step. If none is 3.11 or later,
+install a recent Python, or follow the [uv setup guide](setup-uv.md).
+
+`venv` uses an existing Python installation; it does not install a Python
+version for you.
 
 ## 3. Create the virtual environment
 
-Create a local environment in `.venv`:
+Create a local environment in `.venv`, with the Python you checked:
 
 ```bash
-python3.12 -m venv .venv
+python3 -m venv .venv
 ```
 
 This creates a directory for this project's Python environment and packages.

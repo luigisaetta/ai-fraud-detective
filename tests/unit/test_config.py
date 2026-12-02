@@ -1,6 +1,6 @@
 """
 Author: L. Saetta
-Date Last Modified: 2026-11-25
+Date Last Modified: 2026-12-02
 License: MIT
 Description: Unit tests of the settings: values from the TOML file, secrets
     from the environment, defaults, and the problems reported by validate().
@@ -93,6 +93,19 @@ shape = "HUGE"
     assert "model.provider must be one of: oci, openai" in problems
     assert "sandbox.lifetime_minutes must be an integer" in problems
     assert "sandbox.shape must be one of SMALL, MEDIUM, LARGE" in problems
+
+
+def test_example_project_id_is_reported(tmp_path):
+    text = VALID_TOML.replace(
+        "ocid1.generativeaiproject.oc1.eu-frankfurt-1.abc",
+        "ocid1.generativeaiproject.oc1..<your-project-ocid>",
+    )
+    problems = _load(tmp_path, text).validate()
+    assert (
+        "oci.project_id is still the example value: set the OCID of the "
+        "project created in Lab 0, step 2"
+    ) in problems
+    assert "oci.project_id is not a Generative AI project OCID" not in problems
 
 
 def test_invalid_toml_is_reported(tmp_path):

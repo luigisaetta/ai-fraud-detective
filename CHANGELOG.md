@@ -43,6 +43,17 @@ LiveLab refer to the old one.
   path and `.env.example` said that an OpenAI key was needed in any case.
   Tested LLMs records a run on each provider, with the same answers.
 
+### Fixed
+
+- The preflight and the CLI recognize the example `oci.project_id` of
+  `config/settings.toml` and ask for the OCID of the project created in
+  Lab 0. Before, the example value reached OCI, and the preflight failed
+  with `HTTP 404: NotAuthorizedOrNotFound` and a hint about regions and
+  policies.
+- The venv guide no longer requires a `python3.12` command: any Python 3.11
+  or later works, with `python3`. A participant with only Python 3.14 could
+  not go on.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

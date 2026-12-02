@@ -1,6 +1,6 @@
 """
 Author: L. Saetta
-Date Last Modified: 2026-11-25
+Date Last Modified: 2026-12-02
 License: MIT
 Description: Application settings, from two sources:
 
@@ -41,6 +41,10 @@ SANDBOX_SHAPES = ("SMALL", "MEDIUM", "LARGE")
 
 #: The longest initial lifetime of a sandbox: 48 hours.
 MAX_LIFETIME_MINUTES = 48 * 60
+
+#: Marks the example values of config/settings.toml, such as
+#: "<your-project-ocid>": a value that contains it was never replaced.
+PLACEHOLDER_MARK = "<"
 
 
 class ModelProvider(str, Enum):
@@ -175,7 +179,12 @@ class Settings:  # pylint: disable=too-many-instance-attributes
             f"{name} is not set" for name, value in required.items() if not value
         ]
 
-        if self.oci_project_id and not self.oci_project_id.startswith(
+        if self.oci_project_id and PLACEHOLDER_MARK in self.oci_project_id:
+            problems.append(
+                "oci.project_id is still the example value: set the OCID of the "
+                "project created in Lab 0, step 2"
+            )
+        elif self.oci_project_id and not self.oci_project_id.startswith(
             "ocid1.generativeaiproject."
         ):
             problems.append("oci.project_id is not a Generative AI project OCID")
