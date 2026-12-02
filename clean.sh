@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Author: L. Saetta
-# Date Last Modified: 2026-11-25
+# Date Last Modified: 2026-12-02
 # License: MIT
 # Description: Removes the code that Codex builds in a lab, so the lab can be
 #     done again from the start. Only files created during the labs are
@@ -11,6 +11,8 @@
 # Usage:
 #     ./clean.sh lab1     # fraud_detective/tools.py and tests/lab1/test_extra.py
 #     ./clean.sh lab2     # fraud_detective/agent.py, tests/lab2/test_extra.py, try_agent.py
+#                         # (try_agent.py in the root: the script that earlier versions of
+#                         # Lab 2 asked to save; the provided fraud_detective/try_agent.py stays)
 #     ./clean.sh lab3     # fraud_detective/report.py, fraud_detective/cli.py, tests/lab3/test_extra.py
 #     ./clean.sh lab4     # fraud_detective/decisions.py, tests/lab4/test_extra.py
 #     ./clean.sh all      # all the labs, plus out/ and the generated bundles

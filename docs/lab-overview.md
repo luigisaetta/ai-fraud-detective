@@ -100,8 +100,10 @@ returned to the model, not raised.
 budgets, instructions that carry a forensic method, treating bundle content
 as untrusted data (prompt injection).
 
-**Done when:** `pytest tests/lab2` passes; optionally, watch the agent
-investigate a small bundle with the real model.
+**Done when:** `pytest tests/lab2` passes, and you have watched the agent
+investigate a small bundle with the real model, in a real sandbox
+(`python -m fraud_detective.try_agent`): you can say which tools it chose,
+what it found and what it did with the injected text.
 
 ---
 

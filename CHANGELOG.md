@@ -34,6 +34,10 @@ LiveLab refer to the old one.
 - [A setup guide with uv](docs/setup-uv.md), for those who have never used
   it: it installs uv and Python 3.12, creates `.venv` with `pip` and
   installs the requirements. The README, Lab 0 and the UI guide link it.
+- `python -m fraud_detective.try_agent`, a provided command for Lab 2: it
+  runs the participant's agent with the real model on a small bundle, in a
+  real sandbox with outbound traffic denied, prints every step and deletes
+  the sandbox at the end. `AGENTS.md` lists it among the provided files.
 
 ### Changed
 
@@ -42,6 +46,11 @@ LiveLab refer to the old one.
   supported it, but Lab 4, Lab 0, the README, the OCI policies, the easy
   path and `.env.example` said that an OpenAI key was needed in any case.
   Tested LLMs records a run on each provider, with the same answers.
+- Lab 2, step 4, "Watch the agent investigate", is no longer optional: it
+  runs `python -m fraud_detective.try_agent` instead of a 40-line script to
+  copy, and "Done when" asks questions about its output. Before, after Lab 2
+  a participant had only run checks on code written by Codex. The old script
+  also ran the model's commands on the local machine, in a fake sandbox.
 
 ### Fixed
 

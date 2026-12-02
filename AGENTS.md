@@ -39,6 +39,7 @@ fraud_detective/
   sample_case/           generator of the sample case data            (provided)
   cleanup.py             removes leftover sandboxes                  (provided)
   preflight/             environment check: python -m fraud_detective.preflight (provided)
+  try_agent.py           Lab 2: runs the agent on a small bundle in a sandbox (provided)
   tools.py               function tools over a SandboxSession         (Lab 1)
   agent.py               Responses API loop with function calling     (Lab 2)
   report.py              structured forensic report                   (Lab 3)
@@ -61,8 +62,8 @@ ui/                      optional local web UI over the Lab 3 and Lab 4 CLIs (pr
 - The provided modules: `fraud_detective/config.py`, `fraud_detective/oci_clients.py`,
   `fraud_detective/llm.py`, `fraud_detective/sandbox.py`, `fraud_detective/ingest.py`,
   `fraud_detective/make_bundle.py`, `fraud_detective/sample_case/`, `fraud_detective/cleanup.py`,
-  `fraud_detective/preflight/`, the local UI in `ui/`, and any other file
-  marked "(provided)" above.
+  `fraud_detective/preflight/`, `fraud_detective/try_agent.py`, the local UI in `ui/`,
+  and any other file marked "(provided)" above.
 - Existing tests, in `tests/unit/`, `tests/scenario/` and `tests/labN/`. Make them pass by fixing
   your code, never by editing, skipping or deleting a test.
 - `config/settings.toml`, `.env`, `.env.example`, `requirements.txt`,
@@ -145,7 +146,8 @@ python -m fraud_detective.preflight --quick                        # config and 
 ```
 
 Starting a real sandbox takes minutes. Do not run `python -m fraud_detective.preflight`
-without `--quick`, or any command that creates a sandbox, unless the user asks.
+without `--quick`, `python -m fraud_detective.try_agent`, or any command that
+creates a sandbox, unless the user asks.
 
 ## Definition of done
 
