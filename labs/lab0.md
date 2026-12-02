@@ -169,14 +169,14 @@ a sandbox.
 A successful run looks like this (shortened):
 
 ```
- ✔ [ 1/11] Local environment  Python 3.12.0 (...), oci 2.192.0, openai 3.55.1, ...
- ✔ [ 4/11] Project            fraud-detective: ACTIVE, conversations 720 h, short-term memory (openai.gpt-oss-120b), sandboxes enabled, network MANAGED/DENY_ALL
- ✔ [ 6/11] Model              openai.gpt-... called get_utc_time, conversation continued on the server (4.4 s)
- ✔ [ 7/11] Sandbox            RUNNING in ... s (python-3.11, SMALL)
- ✔ [ 8/11] Runtime tools      python3 grep awk sed timeout unzip curl
- ✔ [ 9/11] File transfer      1 MiB written and read back intact (2.0 s)
- ✔ [10/11] Network isolation  outbound blocked in ... s (...)
- ✔ [11/11] Cleanup            test sandbox stopped and deleted
+ ✔ [ 1/12] Local environment  Python 3.12.0 (...), oci 2.192.0, openai 3.55.1, ...
+ ✔ [ 5/12] Project            fraud-detective: ACTIVE, conversations 720 h, short-term memory (openai.gpt-oss-120b), sandboxes enabled, network MANAGED/DENY_ALL
+ ✔ [ 7/12] Model              openai.gpt-... called get_utc_time, conversation continued on the server (4.4 s)
+ ✔ [ 8/12] Sandbox            RUNNING in ... s (python-3.11, SMALL)
+ ✔ [ 9/12] Runtime tools      python3 grep awk sed timeout unzip curl
+ ✔ [10/12] File transfer      1 MiB written and read back intact (2.0 s)
+ ✔ [11/12] Network isolation  outbound blocked in ... s (...)
+ ✔ [12/12] Cleanup            test sandbox stopped and deleted
 
 All checks passed. You are ready for Lab 1.
 ```

@@ -104,7 +104,7 @@ The command prints the Python version it used and ends with
 
 If a `.venv` folder already exists, for example from the
 [venv guide](setup-venv.md), you do not need a new one: skip this step and
-reuse it.
+reuse it, as long as its Python is 3.11 or later. Step 4 shows which one.
 
 ## 4. Activate the environment
 
@@ -123,7 +123,8 @@ Check which interpreter the terminal will use:
 python -c "import sys; print(sys.version); print(sys.executable)"
 ```
 
-The first line should start with `3.12`, and the path should point to
+The first line should start with `3.12`, or with the version of the
+`.venv` you reused (3.11 or later), and the path should point to
 `.venv/bin/python` inside your checkout. If it points elsewhere, activate
 the environment again before continuing.
 
@@ -288,5 +289,5 @@ sandbox you chose to keep.
 | `curl` or `uv venv` fails with a certificate error behind a corporate proxy | Set `export UV_NATIVE_TLS=1`, so that uv uses the certificates of your operating system, then retry. If you use a proxy, also set `HTTPS_PROXY`. |
 | `uv venv` cannot download Python | Install Python 3.12 another way (python.org, Homebrew or your Linux packages), then rerun `uv venv --python 3.12 --seed`: uv uses the Python it finds. |
 | `No module named pip` | The environment was created without `--seed`. Use `uv pip install …`, or create the environment again with `--seed`. |
-| `python` is not 3.12, or is not in `.venv` | The environment is not active: `source .venv/bin/activate`. |
+| `python` is older than 3.11, or is not in `.venv` | The environment is not active: `source .venv/bin/activate`. |
 | `oci --version` prints a version older than 3.96.3 | Another OCI CLI comes first in `PATH`: activate `.venv` again, or remove the old CLI. |

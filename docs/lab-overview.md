@@ -15,9 +15,9 @@ additional time for reading and review.
 |-----|-------|-----------|---------|------|
 | 0 | Setup and preflight | nothing (provided) | OCI | 5–7 min |
 | 1 | Sandbox tools | `fraud_detective/tools.py` | local fake | 5–7 min |
-| 2 | Agent loop | `fraud_detective/agent.py` | local fake + model | 5–7 min |
+| 2 | Agent loop | `fraud_detective/agent.py` | local fake; then OCI Sandbox + model | 5–7 min |
 | 3 | Report and end-to-end run | `fraud_detective/report.py`, `fraud_detective/cli.py` | OCI Sandbox + model | 5–7 min |
-| 4 (optional) | Decision support | `fraud_detective/decisions.py` | OpenAI Decisions API | 5–7 min |
+| 4 (optional) | Decision support | `fraud_detective/decisions.py` | Decisions API, on OpenAI or OCI | 5–7 min |
 
 Each lab has four parts:
 

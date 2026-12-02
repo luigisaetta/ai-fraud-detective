@@ -62,6 +62,18 @@ LiveLab refer to the old one.
 - The venv guide no longer requires a `python3.12` command: any Python 3.11
   or later works, with `python3`. A participant with only Python 3.14 could
   not go on.
+- The README badge says Python 3.11+, the supported minimum, instead of
+  3.12+.
+- The preflight transcript in Lab 0 numbers the 12 checks of the preflight,
+  not 11.
+- The UI guide names the API key of Lab 4 on either provider, not only
+  `OPENAI_API_KEY`, and its `FRAUD_DETECTIVE_PYTHON` example uses an
+  absolute path: the relative one did not work, because the UI runs Python
+  from the repository root.
+- The lab overview says that Lab 2 ends in a real sandbox, and that Lab 4
+  runs on OpenAI or OCI.
+- The uv guide accepts a reused `.venv` with Python 3.11 or later, instead
+  of asking it to show 3.12.
 
 ## [1.1.0] - 2026-11-30
 

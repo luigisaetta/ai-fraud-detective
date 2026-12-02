@@ -145,9 +145,10 @@ python -m pylint fraud_detective
 python -m fraud_detective.preflight --quick                        # config and model, no sandbox
 ```
 
-Starting a real sandbox takes minutes. Do not run `python -m fraud_detective.preflight`
-without `--quick`, `python -m fraud_detective.try_agent`, or any command that
-creates a sandbox, unless the user asks.
+Starting a real sandbox usually takes seconds, sometimes minutes. Do not run
+`python -m fraud_detective.preflight` without `--quick`,
+`python -m fraud_detective.try_agent`, or any command that creates a sandbox,
+unless the user asks.
 
 ## Definition of done
 

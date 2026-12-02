@@ -19,8 +19,9 @@ with Codex and with the reference solutions.
 ## Before you start
 
 - **Lab 3 completed**, or the reference solutions copied as in its *Stuck?*
-  section. The decision support also needs **Lab 4** and `OPENAI_API_KEY`
-  in `.env`.
+  section. The decision support also needs **Lab 4** and its API key in
+  `.env`: `OPENAI_API_KEY`, or `OCI_GENAI_API_KEY` with the Decisions API on
+  OCI (see [Lab 4](../labs/lab4.md#before-you-start)).
 - **The sample case**: `python -m fraud_detective.make_bundle`.
 - **Node.js 20.9 or later** and npm: check with `node --version`.
 
@@ -54,8 +55,9 @@ npm run dev
 Open <http://127.0.0.1:3000>. Stop the UI with Ctrl+C.
 
 The UI uses the `python` of the terminal where you started it. To use
-another interpreter, set it before `npm run dev`, for example
-`FRAUD_DETECTIVE_PYTHON=../.venv/bin/python npm run dev`.
+another interpreter, set its absolute path before `npm run dev`, for example
+`FRAUD_DETECTIVE_PYTHON="$PWD/../.venv/bin/python" npm run dev` from `ui/`.
+A relative path does not work: the UI runs Python from the repository root.
 
 ## Use it
 
